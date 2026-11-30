@@ -43,13 +43,15 @@ prep_df <- function(.data) {
 #' a list of all acceptable output variables.
 #'
 #' @section Formatting notes:
-#' * The out_format column is sorted alphabetically. To change the sort order,
-#' append `##||` (eg `01||`) to the start of the cell. Numbers must be exactly
-#' two digits.
-#' * When listing multiple column names, use the delimiter `|`. All column names
-#' listed under `in_format` will be included, but `out_format` only includes
-#' the **first** column name listed in each cell.
-#' * Formatted cell example: 01||col1|col2|col3
+#' \itemize{
+#'  \item{The out_format column is sorted alphabetically. To change the sort
+#'  order, append `##||` (eg `01||`) to the start of the cell. Numbers must be
+#'  exactly two digits.}
+#'  \item{When listing multiple column names, use the delimiter `|`. All column
+#'  names listed under `in_format` will be included, but `out_format` only
+#'  includes the **first** column name listed in each cell.}
+#'  \item{Formatted cell example: 01||col1|col2|col3}
+#' }
 #'
 #' @param dat Dataframe.
 #' @param in_format,out_format String. Column names for the input
@@ -61,9 +63,11 @@ prep_df <- function(.data) {
 #'
 #' @returns List containing three items: `old_names`, `new_names`, and
 #' `keep_var`
-#' * `old_names` and `new_names` are paired lists. They contain name
-#' substitutions derived from the `in_format` and `out_format` columns.
-#' * `keep_var` is a list of unique variables in the `out_format` column.
+#' \itemize{
+#'  \item{`old_names` and `new_names` are paired lists. They contain name
+#'  substitutions derived from the `in_format` and `out_format` columns.}
+#'  \item{`keep_var` is a list of unique variables in the `out_format` column.}
+#' }
 #'
 #' @noRd
 fetch_var <- function(dat, in_format, out_format, limit_var = FALSE) {
@@ -270,10 +274,12 @@ rename_var <- function(
 #'
 #' @returns List containing three items: `unit`, `from`, and `to`. If `in_unit`
 #' can not be located in `varnames_units`, `NULL` is returned instead.
-#' * `target_unit` is a standard unit that all compatible units are converted
-#' to. (Example: `target_unit` for all length units is `m`)
-#' * `from` is the formula to convert `in_unit` to `target_unit`.
-#' * `to` is the formula to convert `target_unit` to `in_unit`
+#' \itemize{
+#'  \item{`target_unit` is a standard unit that all compatible units are
+#'  converted to. (Example: `target_unit` for all length units is `m`)}
+#'  \item{`from` is the formula to convert `in_unit` to `target_unit`.}
+#'  \item{`to` is the formula to convert `target_unit` to `in_unit`}
+#' }
 #'
 #' @noRd
 fetch_unit <- function(in_unit, in_format = "wqx") {

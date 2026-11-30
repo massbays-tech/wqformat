@@ -506,7 +506,10 @@ test_that("format_results converts RI_WW to RI_DEM and vice versa", {
     "Fish Taxa" = NA,
     Comments = c(
       "Tide = flood", "Tide = flood", NA, NA, NA,
-      "Tide = high, ebb; Water was color of tea ...secchi not visable @ 1/2 meter"
+      paste(
+        "Tide = high, ebb; Water was color of tea",
+        "...secchi not visable @ 1/2 meter"
+      )
     ),
     check.names = FALSE
   )
@@ -521,10 +524,12 @@ test_that("format_results converts RI_WW to RI_DEM and vice versa", {
 
   # Test RI DEM back to Watershed Watch
   df_ww <- tst$ri_ww_data
-  colnames(df_ww) <- gsub("\\.", " ", colnames(df_ww))  # unrepair names
+  colnames(df_ww) <- gsub("\\.", " ", colnames(df_ww)) # unrepair names
   df_ww[["Date of Sample"]] <- as.Date(
-    c("2024-05-22", "2024-05-22", "2024-05-22", "2024-05-22", "2024-07-17",
-      "2024-07-17")
+    c(
+      "2024-05-22", "2024-05-22", "2024-05-22", "2024-05-22", "2024-07-17",
+      "2024-07-17"
+    )
   )
   df_ww[6, "Sample Type"] <- "Grab"
   df_ww[["Monitoring location"]] <- NA
@@ -532,7 +537,7 @@ test_that("format_results converts RI_WW to RI_DEM and vice versa", {
   df_ww[["Watershed Code"]] <- NA
   df_ww[["MONITOR 1"]] <- NA
   df_ww[["MONITOR 2"]] <- NA
-  df_ww <- df_ww[, c(2:24, 27, 25:26)]  # Move "Watershed Code" column
+  df_ww <- df_ww[, c(2:24, 27, 25:26)] # Move "Watershed Code" column
 
   expect_equal(
     suppressMessages(
@@ -549,8 +554,10 @@ test_that("format_results converts RI_WW to MassWateR", {
     ),
     "Activity Type" = "Field Msr/Obs",
     "Activity Start Date" = as.Date(
-      c("2024-05-22", "2024-05-22", "2024-05-22", "2024-07-17",
-        "2024-07-17")
+      c(
+        "2024-05-22", "2024-05-22", "2024-05-22", "2024-07-17",
+        "2024-07-17"
+      )
     ),
     "Activity Start Time" = c(
       "7:15:00", "7:15:00", "7:15:00", "6:45:00", "7:05:00"
@@ -572,7 +579,10 @@ test_that("format_results converts RI_WW to MassWateR", {
     "Local Record ID" = NA_character_,
     "Result Comment" = c(
       NA, "Tide = flood", "Tide = flood",
-      "Tide = high, ebb; Water was color of tea ...secchi not visable @ 1/2 meter",
+      paste(
+        "Tide = high, ebb; Water was color of tea",
+        "...secchi not visable @ 1/2 meter"
+      ),
       NA
     ),
     check.names = FALSE
@@ -601,8 +611,10 @@ test_that("format_results converts RI_WW to WQdashboard", {
       "Field Msr/Obs"
     ),
     Date = as.Date(
-      c("2024-05-22", "2024-05-22", "2024-05-22", "2024-05-22", "2024-07-17",
-        "2024-07-17")
+      c(
+        "2024-05-22", "2024-05-22", "2024-05-22", "2024-05-22", "2024-07-17",
+        "2024-07-17"
+      )
     ),
     Depth = c(1, 2, 1, 1, 0.5, NA),
     Depth_Unit = "m",

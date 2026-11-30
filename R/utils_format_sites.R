@@ -3,10 +3,12 @@
 #' @description
 #' `prep_brc_sites()` is a helper function for [format_sites()] that
 #' pre-formats site data from the Blackstone River Coalition (MA_BRC).
-#' * Adds column "STATE" with each site's state
-#' * Adds column "WATER_DEPTH_M", fills with values from "WATER_DEPTH_FT"
-#' that have been converted to meters
-#' * Converts values in "CFR" from Yes, No to Coldwater, Warmwater
+#' \itemize{
+#'  \item{Adds column "STATE" with each site's state}
+#'  \item{Adds column "WATER_DEPTH_M", fills with values from "WATER_DEPTH_FT"
+#'  that have been converted to meters}
+#'  \item{Converts values in "CFR" from Yes, No to Coldwater, Warmwater}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -55,10 +57,12 @@ prep_brc_sites <- function(.data) {
 #' @description
 #' `sites_to_brc()` is a helper function for [format_sites()] that formats
 #' site data for the Blackstone River Coalition (MA_BRC).
-#' * Fills empty values in column "WATER_DEPTH_FT" by converting "WATER_DEPTH_M"
-#' to feet
-#' * Converts values in "CFR" from Coldwater, Warmwater to Yes, No
-#' * Removes columns "STATE", "WATER_DEPTH_M"
+#' \itemize{
+#'  \item{Fills empty values in column "WATER_DEPTH_FT" by converting
+#'  "WATER_DEPTH_M" to feet}
+#'  \item{Converts values in "CFR" from Coldwater, Warmwater to Yes, No}
+#'  \item{Removes columns "STATE", "WATER_DEPTH_M"}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -91,8 +95,10 @@ sites_to_brc <- function(.data) {
 #' @description
 #' `sites_to_wqdashboard()` is a helper function for [format_sites()] that
 #' formats site data for wqdashboard.
-#' * Updates "Group" if "Location_Type" includes the string "Ocean"
-#' * Removes column "Location_Type" if empty or `drop_extra_col` is `TRUE`
+#' \itemize{
+#'  \item{Updates "Group" if "Location_Type" includes the string "Ocean"}
+#'  \item{Removes column "Location_Type" if empty or `drop_extra_col` is `TRUE`}
+#' }
 #'
 #' @param .data Dataframe
 #' @param drop_extra_col Boolean. If `TRUE`, removes column "Location_Type".

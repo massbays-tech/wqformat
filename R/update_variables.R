@@ -44,9 +44,12 @@ update_var <- function(
     dplyr::mutate(
       {{ col_name }} := sapply(
         .data[[col_name]],
-        function(x) rename_var(
-          x, old_varname, new_varname, case_sensitive = case_sensitive
-        ),
+        function(x) {
+          rename_var(
+            x, old_varname, new_varname,
+            case_sensitive = case_sensitive
+          )
+        },
         USE.NAMES = FALSE
       )
     )

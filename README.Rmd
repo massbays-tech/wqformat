@@ -33,10 +33,6 @@ remotes::install_github('massbays-tech/wq-format')
 library(wqformat)
 ```
 
-## Example
+## Using the package
 
-This is a basic example which shows you how to solve a common problem:
-
-```{r example}
-## basic example code
-```
+Please check the [vignette](https://massbays-tech.github.io/wqformat/articles/wqformat.html) for instructions. 

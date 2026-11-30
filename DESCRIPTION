@@ -31,4 +31,4 @@ Depends:
 URL: https://github.com/massbays-tech/wqformat, https://massbays-tech.github.io/wqformat/
 BugReports: https://github.com/massbays-tech/wqformat/issues
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

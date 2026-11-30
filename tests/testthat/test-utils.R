@@ -180,7 +180,7 @@ test_that("rename_var works", {
       "Dog",
       c("cat", "dog"),
       c("kitten", "puppy"),
-      case_sensitive=FALSE
+      case_sensitive = FALSE
     ),
     "puppy"
   )
@@ -189,7 +189,7 @@ test_that("rename_var works", {
       "Dog",
       c("cat", "dog"),
       c("kitten", "puppy"),
-      case_sensitive=TRUE
+      case_sensitive = TRUE
     ),
     "Dog"
   )

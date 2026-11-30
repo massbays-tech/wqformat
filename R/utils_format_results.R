@@ -5,10 +5,12 @@
 #' @description
 #' `prep_mwr_results()` is a helper function for [format_results()] that
 #' standardizes MassWateR result data.
-#' * Transfers "BDL" and "AQL" values from "Result Value" to "Result Measure
-#' Qualifier".
-#' * Data in "QC Reference Value" is copied to its own row.
-#' * Adds column "Detection Limit Unit"
+#' \itemize{
+#'  \item{Transfers "BDL" and "AQL" values from "Result Value" to "Result
+#'  Measure Qualifier".}
+#'  \item{Data in "QC Reference Value" is copied to its own row.}
+#'  \item{Adds column "Detection Limit Unit"}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -286,10 +288,12 @@ add_qc_ref <- function(.data) {
 #' @description
 #' `results_to_mwr()` is a helper function for [format_results()] that
 #' formats result data for MassWateR.
-#' * Updates "Result Value" and "Result Measure Qualifier" for over-detects and
-#' under-detects
-#' * Transfers duplicate values to "QC Reference Value"
-#' * Standardizes units
+#' \itemize{
+#'  \item{Updates "Result Value" and "Result Measure Qualifier" for over-detects
+#'  and under-detects}
+#'  \item{Transfers duplicate values to "QC Reference Value"}
+#'  \item{Standardizes units}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -386,9 +390,11 @@ results_to_mwr <- function(.data) {
 #' @description
 #' `results_to_wqd()` is a helper function for [format_results()] that
 #' formats result data for wqdashboard.
-#' * Checks if Detection_Limit_Type is an upper limit; updates
-#' Lower_Detection_Limit and Upper_Detection_Limit accordingly
-#' * Converts depth from feet to meters
+#' \itemize{
+#'  \item{Checks if Detection_Limit_Type is an upper limit; updates
+#'  Lower_Detection_Limit and Upper_Detection_Limit accordingly}
+#'  \item{Converts depth from feet to meters}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -440,7 +446,10 @@ results_to_wqd <- function(.data) {
 #' @description
 #' `prep_wqx_results()` is a helper function for [format_results()] that
 #' standardizes WQX result data.
-#' * Uses "Result Detection Condition" to update "Result Measure Qualifier"
+#' \itemize{
+#'  \item{Uses "Result Detection Condition" to update "Result Measure
+#'  Qualifier"}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -472,7 +481,10 @@ prep_wqx_results <- function(.data) {
 #' @description
 #' `results_to_wqx()` is a helper function for [format_results()] that
 #' formats result data for WQX
-#' * Uses "Result Measure Qualifier" to update "Result Detection Condition"
+#' \itemize{
+#'  \item{Uses "Result Measure Qualifier" to update "Result Detection
+#'  Condition"}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -509,8 +521,10 @@ results_to_wqx <- function(.data) {
 #' @description
 #' `prep_brc_results()` is a helper function for [format_results()] that
 #' standardizes result data from the Blackstone River Coalition (MA_BRC).
-#' * Adds columns "DATE", "TIME", "ACTIVITY_TYPE", "DEPTH_CATEGORY", "
-#' PROJECT_ID"
+#' \itemize{
+#'  \item{Adds columns "DATE", "TIME", "ACTIVITY_TYPE", "DEPTH_CATEGORY",
+#'  "PROJECT_ID"}
+#' }
 #'
 #' @param .data Input Dataframe
 #' @param date_format String. Date format. Uses the same formatting as
@@ -565,11 +579,13 @@ prep_brc_results <- function(.data, date_format = "Y-m-d H:M",
 #' @description
 #' `results_to_brc()` is a helper function for [format_results()] that
 #' formats result data for the Blackstone River Coalition (MA_BRC).
-#' * Uses "DATE", "TIME" columns to fill "DATE_TIME" column
-#' * uses "ACTIVITY_TYPE" column to update "PARAMETER" column
-#' * Adds column "UNIQUE_ID"
-#' * Removes columns "DATE", "TIME", "ACTIVITY_TYPE", "DEPTH_CATEGORY",
-#' "PROJECT_ID"
+#' \itemize{
+#'  \item{Uses "DATE", "TIME" columns to fill "DATE_TIME" column}
+#'  \item{Uses "ACTIVITY_TYPE" column to update "PARAMETER" column}
+#'  \item{Adds column "UNIQUE_ID"}
+#'  \item{Removes columns "DATE", "TIME", "ACTIVITY_TYPE", "DEPTH_CATEGORY",
+#'  "PROJECT_ID"}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -630,8 +646,10 @@ results_to_brc <- function(.data) {
 #' @description
 #' `prep_focb_results()` is a helper function for [format_results()] that
 #' standardizes result data from Friends of Casco Bay (ME_FOCB).
-#' * Adds columns "Sample Depth Unit", "Detection Limit Unit"
-#' * Pivots table from wide to long
+#' \itemize{
+#'  \item{Adds columns "Sample Depth Unit", "Detection Limit Unit"}
+#'  \item{Pivots table from wide to long}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -750,8 +768,10 @@ prep_focb_results <- function(.data, date_format = "m/d/y") {
 #' @description
 #' `results_to_focb()` is a helper function for [format_results()] that
 #' formats result data for Friends of Casco Bay (ME_FOCB).
-#' * Ensures MDL uses same units as Results
-#' * Drops column "Detection Limit Unit"
+#' \itemize{
+#'  \item{Ensures MDL uses same units as Results}
+#'  \item{Drops column "Detection Limit Unit"}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -782,10 +802,12 @@ results_to_focb <- function(.data) {
 #' @description
 #' `prep_me_dep_results()` is a helper function for [format_results()] that
 #' standardizes result data from Maine DEP (ME_DEP).
-#' * Concatenates all comments in column "SAMPLE_COMMENTS"
-#' * Sets "QC_TYPE" `NA` values to "NOT APPLICABLE (NORMAL ENVIRONMENTAL
-#' SAMPLE)"
-#' * Adds column "DETECTION_LIMIT_UNIT"
+#' \itemize{
+#'  \item{Concatenates all comments in column "SAMPLE_COMMENTS"}
+#'  \item{Sets "QC_TYPE" `NA` values to "NOT APPLICABLE (NORMAL ENVIRONMENTAL
+#'  SAMPLE)"}
+#'  \item{Adds column "DETECTION_LIMIT_UNIT}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -818,8 +840,10 @@ prep_me_dep_results <- function(.data) {
 #' @description
 #' `results_to_focb()` is a helper function for [format_results()] that
 #' formats result data for Maine DEP (ME_DEP).
-#' * Ensures MDL uses same units as Results
-#' * Drops column "DETECTION_LIMIT_UNIT"
+#' \itemize{
+#'  \item{Ensures MDL uses same units as Results}
+#'  \item{Drops column "DETECTION_LIMIT_UNIT"}
+#' }
 #'
 #' @param .data Dataframe
 #'
@@ -850,8 +874,10 @@ results_to_me_dep <- function(.data) {
 #' @description
 #' `results_to_wqd()` is a helper function for [format_results()] that
 #' formats result data for RI DEM and/or Watershed Watch.
-#' * Converts "Depth" to meters
-#' * Drops column "Depth Unit"
+#' \itemize{
+#'  \item{Converts "Depth" to meters}
+#'  \item{Drops column "Depth Unit"}
+#' }
 #'
 #' @param .data Dataframe
 #'

@@ -100,17 +100,21 @@ rename_col <- function(.data, old_colnames, new_colnames) {
 #'
 #' @description
 #' `concat_col()` combines values from multiple columns.
-#' * If `concat` is `TRUE`, the output column will include the concatenated
-#' data from all the input columns.
-#' * If `concat` is `FALSE`, the output column will contain the first non-`NA`
-#' value from the input columns.
+#' \itemize{
+#'  \item{If `concat` is `TRUE`, the output column will include the concatenated
+#'  data from all the input columns.}
+#'  \item{If `concat` is `FALSE`, the output column will contain the first
+#'  non-`NA`value from the input columns.}
+#' }
 #'
 #' @param .data Dataframe.
 #' @param in_colnames List. Input column names.
-#' * Columns will be assessed in the order they are listed
-#' * The first non-`NA` value will be transferred to `out_colname`
-#' * If all columns contain `NA` values, then the value for `out_colname` value
-#' will also be `NA`.
+#' \itemize{
+#'  \item{Columns will be assessed in the order they are listed}
+#'  \item{The first non-`NA` value will be transferred to `out_colname`}
+#'  \item{If all columns contain `NA` values, then the value for `out_colname`
+#'  value will also be `NA`.}
+#' }
 #' @param out_colname String. Name of column to transfer values to.
 #' * Will create new column if `out_colname` is missing from dataframe.
 #' @param concat Boolean. If `TRUE`, the values for the input columns will be
@@ -120,10 +124,12 @@ rename_col <- function(.data, old_colnames, new_colnames) {
 #' @seealso [rename_col]
 #'
 #' @returns Updated dataframe.
-#' * If `concat` is `TRUE`, the output column will include the concatenated
-#' data from all the input columns.
-#' * If `concat` is `FALSE`, the output column will contain the first non-`NA`
-#' value from the input columns.
+#' \itemize{
+#'  \item{If `concat` is `TRUE`, the output column will include the concatenated
+#'  data from all the input columns.}
+#'  \item{If `concat` is `FALSE`, the output column will contain the first
+#'  non-`NA` value from the input columns.}
+#' }
 #'
 #' @export
 concat_col <- function(.data, in_colnames, out_colname, concat = FALSE) {

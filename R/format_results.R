@@ -4,23 +4,8 @@
 #'
 #' @param .data Input dataframe.
 #' @param in_format,out_format String. Desired input and output formats.
-#' Not case sensitive. Accepted formats:
-#'
-#' * WQX
-#'
-#' * MassWateR
-#'
-#' * wqdashboard
-#'
-#' * RI_WW (Rhode Island Watershed Watch)
-#'
-#' * RI_DEM (Rhode Island DEM)
-#'
-#' * MA_BRC (Blackstone River Coalition)
-#'
-#' * ME_DEP (Maine DEP)
-#'
-#' * ME_FOCB (Friends of Casco Bay)
+#' Not case sensitive. Accepted formats: WQX, MassWateR, wqdashboard, RI_DEM,
+#' RI_WW, MA_BRC, ME_DEP, ME_FOCB.
 #' @param drop_extra_col Boolean. If `TRUE`, removes any columns that can't be
 #' converted to `out_format`. Default `TRUE`.
 #'

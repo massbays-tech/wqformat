@@ -4,13 +4,8 @@
 #'
 #' @param .data Dataframe
 #' @param in_format,out_format String. Desired input and output formats. Not
-#' case sensitive. Accepted formats:
-#' * WQX
-#' * MassWateR
-#' * wqdashboard
-#' * RI_WW (Rhode Island Watershed Watch)
-#' * MA_BRC (Blackstone River Coalition)
-#' * ME_FOCB (Friends of Casco Bay)
+#' case sensitive. Accepted formats: WQX, MassWateR, wqdashboard, RI_WW, MA_BRC,
+#' ME_DEP, ME_FOCB.
 #'
 #' @inheritParams format_results
 #'

@@ -1,13 +1,13 @@
 wqx,masswater,wqdashboard,ri_dem,ri_ww,ma_brc,me_dep,me_focb
-01||Monitoring Location ID,01||Monitoring Location ID,01||Site_ID,,02||WW_Station,02||BRC_CODE,,01||Site ID
-02||Monitoring Location Name,02||Monitoring Location Name,02||Site_Name,,05||Site_DESCR,03||SITE_NAME,,02||Station_Name
+01||Monitoring Location ID,01||Monitoring Location ID,01||Site_ID,,02||WW_Station,02||BRC_CODE,01||SITE_NUMBER,01||Site ID
+02||Monitoring Location Name,02||Monitoring Location Name,02||Site_Name,,05||Site_DESCR,03||SITE_NAME,02||Site Name,02||Station_Name
 03||Monitoring Location Type ,,Location_Type,,04||WB_Type,,,
 04||Tribal Land Indicator (Yes/No),,,,,,,
 05||Tribal Land Name,,,,,,,
-06||Monitoring Location Latitude (DD.DDDD) ,03||Monitoring Location Latitude,03||Latitude,,11||LAT_DD,07||LATITUDE,,05||Y
-07||Monitoring Location Longitude (-DDD.DDDD),04||Monitoring Location Longitude,04||Longitude,,12||LON_DD,08||LONGITUDE,,04||X
+06||Monitoring Location Latitude (DD.DDDD) ,03||Monitoring Location Latitude,03||Latitude,,11||LAT_DD,07||LATITUDE,05||Site Latitude,05||Y
+07||Monitoring Location Longitude (-DDD.DDDD),04||Monitoring Location Longitude,04||Longitude,,12||LON_DD,08||LONGITUDE,06||Site Longitude,04||X
 08||Monitoring Location Source Map Scale ,,,,,,,
-09||Monitoring Location Horizontal Collection Method,,,,,,,
+09||Monitoring Location Horizontal Collection Method,,,,,,09||Location Method,
 10||Monitoring Location Horizontal Coordinate Reference System,,,,,,,
 11||State Code,,06||State,,10||State,STATE,,
 12||Monitoring Location County Name,,,,09||COUNTY,,,
@@ -28,7 +28,7 @@ wqx,masswater,wqdashboard,ri_dem,ri_ww,ma_brc,me_dep,me_focb
 ,,,,13||ProjID,,,
 ,,,,14||Year_added,,,
 ,,,,15||Active,,,
-,,,,16||Status,,,
+,,,,16||Status,16||STATUS,,
 ,,,,17||DepthCode,,,
 ,,,,19||PublicAcce|PublicAccess,,,
 ,,,,20||LakeAcreag|LakeAcreage,,,
@@ -45,6 +45,9 @@ wqx,masswater,wqdashboard,ri_dem,ri_ww,ma_brc,me_dep,me_focb
 ,,,,,09||WATERSHED,,
 ,,,,,14||DIRECTIONS,,
 ,,,,,15||JUSTIFICATION,,
-,,,,,16||STATUS,,
 ,,,,,17||CONDUCTIVITY_USCM,,
 ,,,,,18||WATER_DEPTH_FT,,
+,,,,,,03||Site UTM X,
+,,,,,,04||Site UTM Y,
+,,,,,,07||DATA_SOURCE,
+,,,,,,08||Location Accuracy,

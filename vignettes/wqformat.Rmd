@@ -49,14 +49,14 @@ By default, wqformat accepts eight different formats, listed below. Converting d
 |----------------------------|-------------|--------------------|
 | Blackstone River Coalition | MA_BRC      | Sites, Results     |
 | Friends of Casco Bay       | ME_FOCB     | Sites, Results     |
-| Maine DEP                  | ME_DEP      | Results only       |
+| Maine DEP                  | ME_DEP      | Sites, Results     |
 | MassWateR                  | MassWateR   | Sites, Results     |
 | Rhode Island DEM           | RI_DEM      | Results only       |
 | URI Watershed Watch        | RI_WW       | Sites, Results     |
 | wqdashboard                | wqdashboard | Sites, Results     |
 | WQX                        | WQX         | Sites, Results     |
 
-: Accepted formats. Water quality result data is supported for all formats, however site data is not supported for Maine DEP or Rhode Island DEM.
+: Accepted formats. Water quality result data is supported for all formats, however site data is not supported for Rhode Island DEM.
 
 To format result data for MassWateR or WQdashboard, you may use `format_mwr_results()` or `format_wqd_results()` respectively.
 

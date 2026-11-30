@@ -345,17 +345,19 @@ results_to_mwr <- function(.data) {
     dat[["Quantitation Limit Unit"]] <- NULL
   }
 
-  message('\tSetting relative depth to "Surface" for depth/height samples')
+  # Depth check - set default to "Surface" for select parameters
+  # Eg depth, height, wind, etc
   surface_params <- c(
     "Depth", "Secchi Depth", "Depth, Secchi disk depth", "Gage", "Height, gage",
-    "Air Temp", "Temperature, air"
+    "Air Temp", "Temperature, air", "Cloud cover", "Wind direction, horizontal",
+    "Wind force, Beaufort scale"
   )
-
   chk <- is.na(dat$`Activity Depth/Height Measure`) &
     is.na(dat$`Activity Relative Depth Name`) &
     dat$`Characteristic Name` %in% surface_params
 
   if (any(chk)) {
+    message("\tUpdating relative depth for select parameters")
     dat[which(chk), "Activity Relative Depth Name"] <- "Surface"
   }
 

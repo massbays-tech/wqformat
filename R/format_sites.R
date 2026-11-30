@@ -24,9 +24,7 @@ format_sites <- function(.data, in_format, out_format, drop_extra_col = TRUE) {
   in_format <- tolower(in_format)
   out_format <- tolower(out_format)
 
-  target_formats <- c(
-    "wqx", "masswater", "wqdashboard", "ri_ww", "ma_brc", "me_focb"
-  )
+  target_formats <- colnames(colnames_sites)
   chk <- c(in_format, out_format) %in% target_formats
   if (any(!chk)) {
     stop(

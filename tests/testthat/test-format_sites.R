@@ -1,4 +1,31 @@
 # Maine ----
+test_that("format_sites converts ME_FOCB to ME_DEP", {
+  df_dep <- data.frame(
+    "SITE_NUMBER" = c("BMR02", "EEB18", "HR2", "HR4", "KVL84"),
+    "Site Name" = c(
+      "B&M Railroad /Back Cove", "East End Beach", "Harraseeket-South Freeport",
+      "Upper Harraseeket", "Knightville Landing"
+    ),
+    "Site UTM X" = NA,
+    "Site UTM Y" = NA,
+    "Site Latitude" = c(43.676295, 43.671281, 43.820075, 43.842034, 43.6398783),
+    "Site Longitude" = c(
+      -70.250053, -70.241942, -70.104023, -70.095875, -70.2547617
+    ),
+    "DATA_SOURCE" = NA,
+    "Location Accuracy" = NA,
+    "Location Method" = NA,
+    check.names = FALSE
+  )
+
+  expect_equal(
+    suppressMessages(
+      format_sites(tst$me_focb_sites, "ME_FOCB", "ME_DEP")
+    ),
+    df_dep
+  )
+})
+
 test_that("format_sites converts ME_FOCB to MassWateR", {
   df_mwr <- data.frame(
     "Monitoring Location ID" = c("BMR02", "EEB18", "HR2", "HR4", "KVL84"),
@@ -19,6 +46,32 @@ test_that("format_sites converts ME_FOCB to MassWateR", {
   expect_equal(
     suppressMessages(
       format_sites(tst$me_focb_sites, "ME_FOCB", "MassWateR")
+    ),
+    df_mwr
+  )
+})
+
+test_that("format_sites converts ME_DEP to MassWateR", {
+  df_mwr <- data.frame(
+    "Monitoring Location ID" = c(56815, 57038, 57205, 57544, 110328),
+    "Monitoring Location Name" = c(
+      "PRESUMPSCOT RIVER - STATION 72", "PRESUMPSCOT RIVER - STATION 295",
+      "PRESUMPSCOT RIVER - STATION 462", "PRESUMPSCOT RIVER - STATION 802",
+      "PRESUMPSCOT RIVER - CBPR"
+    ),
+    "Monitoring Location Latitude" = c(
+      43.70239381, 43.67792549, 43.83109707, 43.72820012, 43.67990395
+    ),
+    "Monitoring Location Longitude" = c(
+      -70.32570222, -70.36534029, -70.45112490, -70.28556722, -70.23715640
+    ),
+    "Location Group" = NA,
+    check.names = FALSE
+  )
+
+  expect_equal(
+    suppressMessages(
+      format_sites(tst$me_dep_sites, "ME_DEP", "MassWateR")
     ),
     df_mwr
   )

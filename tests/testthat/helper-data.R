@@ -61,7 +61,14 @@ tst <- list(
     ),
     na.strings = c("NA", "NaN", "", " ")
   ),
-  # Maine DEP result data
+  # Maine DEP site, result data
+  me_dep_sites = read.csv(
+    system.file(
+      "extdata/example_data/me_dep_sites.csv",
+      package = "wqformat"
+    ),
+    na.strings = c("NA", "NaN", "", " ")
+  ),
   me_dep_data = read.csv(
     system.file(
       "extdata/example_data/me_dep_results.csv",

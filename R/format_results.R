@@ -37,10 +37,7 @@ format_results <- function(.data, in_format, out_format, date_format = "m/d/Y",
   in_format <- tolower(in_format)
   out_format <- tolower(out_format)
 
-  target_formats <- c(
-    "wqx", "masswater", "wqdashboard", "ri_ww", "ri_dem", "ma_brc", "me_dep",
-    "me_focb"
-  )
+  target_formats <- colnames(colnames_results)
   chk <- c(in_format, out_format) %in% target_formats
   if (any(!chk)) {
     stop(

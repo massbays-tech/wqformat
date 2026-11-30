@@ -165,10 +165,7 @@ test_that("format_results converts ME_FOCB to MassWateR", {
     ),
     "Activity Depth/Height Measure" = NA,
     "Activity Depth/Height Unit" = NA,
-    "Activity Relative Depth Name" = c(
-      NA, NA, NA, "Surface", "Surface", NA, NA, NA, "Surface", "Surface", NA,
-      NA, NA
-    ),
+    "Activity Relative Depth Name" = "Surface",
     "Characteristic Name" = c(
       "Cloud cover", "Wind force, Beaufort scale", "Wind direction, horizontal",
       "Depth", "Secchi Depth", "Cloud cover", "Wind force, Beaufort scale",

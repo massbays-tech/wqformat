@@ -51,7 +51,7 @@ update variable names, and standardize units.
 |----------------------------|-------------|--------------------|
 | Blackstone River Coalition | MA_BRC      | Sites, Results     |
 | Friends of Casco Bay       | ME_FOCB     | Sites, Results     |
-| Maine DEP                  | ME_DEP      | Results only       |
+| Maine DEP                  | ME_DEP      | Sites, Results     |
 | MassWateR                  | MassWateR   | Sites, Results     |
 | Rhode Island DEM           | RI_DEM      | Results only       |
 | URI Watershed Watch        | RI_WW       | Sites, Results     |
@@ -59,8 +59,8 @@ update variable names, and standardize units.
 | WQX                        | WQX         | Sites, Results     |
 
 Accepted formats. Water quality result data is supported for all
-formats, however site data is not supported for Maine DEP or Rhode
-Island DEM. {.table}
+formats, however site data is not supported for Rhode Island DEM.
+{.table}
 
 To format result data for MassWateR or WQdashboard, you may use
 [`format_mwr_results()`](https://massbays-tech.github.io/wqformat/reference/format_mwr_results.md)

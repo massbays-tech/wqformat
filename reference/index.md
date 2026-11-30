@@ -40,3 +40,5 @@
   : Rename all variables in column
 - [`warn_invalid_var()`](https://massbays-tech.github.io/wqformat/reference/warn_invalid_var.md)
   : Check column for invalid variables
+- [`wide_param_to_long()`](https://massbays-tech.github.io/wqformat/reference/wide_param_to_long.md)
+  : Convert parameters from wide format to long

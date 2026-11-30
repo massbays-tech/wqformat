@@ -24,23 +24,8 @@ format_results(
 - in_format, out_format:
 
   String. Desired input and output formats. Not case sensitive. Accepted
-  formats:
-
-  \* WQX
-
-  \* MassWateR
-
-  \* wqdashboard
-
-  \* RI_WW (Rhode Island Watershed Watch)
-
-  \* RI_DEM (Rhode Island DEM)
-
-  \* MA_BRC (Blackstone River Coalition)
-
-  \* ME_DEP (Maine DEP)
-
-  \* ME_FOCB (Friends of Casco Bay)
+  formats: WQX, MassWateR, wqdashboard, RI_DEM, RI_WW, MA_BRC, ME_DEP,
+  ME_FOCB.
 
 - date_format:
 

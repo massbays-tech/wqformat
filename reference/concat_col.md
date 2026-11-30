@@ -1,9 +1,12 @@
 # Concatenate Columns
 
-\`concat_col()\` combines values from multiple columns. \* If \`concat\`
-is \`TRUE\`, the output column will include the concatenated data from
-all the input columns. \* If \`concat\` is \`FALSE\`, the output column
-will contain the first non-\`NA\` value from the input columns.
+\`concat_col()\` combines values from multiple columns.
+
+- If \`concat\` is \`TRUE\`, the output column will include the
+  concatenated data from all the input columns.
+
+- If \`concat\` is \`FALSE\`, the output column will contain the first
+  non-\`NA\`value from the input columns.
 
 ## Usage
 
@@ -19,10 +22,14 @@ concat_col(.data, in_colnames, out_colname, concat = FALSE)
 
 - in_colnames:
 
-  List. Input column names. \* Columns will be assessed in the order
-  they are listed \* The first non-\`NA\` value will be transferred to
-  \`out_colname\` \* If all columns contain \`NA\` values, then the
-  value for \`out_colname\` value will also be \`NA\`.
+  List. Input column names.
+
+  - Columns will be assessed in the order they are listed
+
+  - The first non-\`NA\` value will be transferred to \`out_colname\`
+
+  - If all columns contain \`NA\` values, then the value for
+    \`out_colname\` value will also be \`NA\`.
 
 - out_colname:
 
@@ -38,10 +45,13 @@ concat_col(.data, in_colnames, out_colname, concat = FALSE)
 
 ## Value
 
-Updated dataframe. \* If \`concat\` is \`TRUE\`, the output column will
-include the concatenated data from all the input columns. \* If
-\`concat\` is \`FALSE\`, the output column will contain the first
-non-\`NA\` value from the input columns.
+Updated dataframe.
+
+- If \`concat\` is \`TRUE\`, the output column will include the
+  concatenated data from all the input columns.
+
+- If \`concat\` is \`FALSE\`, the output column will contain the first
+  non-\`NA\` value from the input columns.
 
 ## See also
 

@@ -693,7 +693,6 @@ prep_focb_results <- function(.data, date_format = "m/d/y") {
 
   # Check if table is long, else make long
   if (!"Parameter" %in% colnames(dat)) {
-    # Pivot table longer, update parameter & unit names
     keep_col <- c(
       "SiteID", "Site ID", "Sample ID", "Date", "Time", "Sample Depth_m",
       "Sample Depth m", "Sample Depth Unit", "Project", "Sampled By",
@@ -701,27 +700,7 @@ prep_focb_results <- function(.data, date_format = "m/d/y") {
     )
     pivot_col <- setdiff(colnames(dat), keep_col)
 
-    # Set table to character before pivot to avoid errors from "BSV" score
-    dat <- dat |>
-      dplyr::mutate(dplyr::across(dplyr::any_of(pivot_col), as.character)) |>
-      tidyr::pivot_longer(
-        !dplyr::any_of(keep_col),
-        names_to = "Parameter",
-        values_to = "Result",
-        values_drop_na = TRUE
-      ) |>
-      col_to_numeric("Result")
-
-    # Add parameters, units
-    dat <- as.data.frame(dat) |>
-      dplyr::mutate(
-        "Unit" = dplyr::if_else(
-          tolower(.data$Parameter) == "ph",
-          "STU",
-          stringr::str_split_i(.data$Parameter, "_", 2)
-        )
-      ) |>
-      dplyr::mutate("Parameter" = stringr::str_split_i(.data$Parameter, "_", 1))
+    dat <- wide_param_to_long(dat, pivot_col)
   }
 
   # Calc gap between Sample Date & Analysis Date
@@ -749,6 +728,13 @@ prep_focb_results <- function(.data, date_format = "m/d/y") {
         grepl("total nitrogen mixed forms", tolower(.data$Parameter)),
         "TN as N",
         .data$Parameter
+      )
+    ) |>
+    dplyr::mutate(
+      "Unit" = dplyr::if_else(
+        tolower(.data$Parameter) == "ph",
+        "STU",
+        .data$Unit
       )
     ) |>
     dplyr::mutate(

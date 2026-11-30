@@ -161,6 +161,76 @@ test_that("concat_col works", {
   )
 })
 
+# Check wide_param_to_long ----
+test_that("wide_param_to_long works", {
+  col_list <- c(
+    "Temperature_Deg C", "Salinity_PSU", "Dissolved Oxygen_mg/L",
+    "DO Saturation_%", "pH", "Chlorophyll_ug/L", "Turbidity_FNU"
+  )
+
+  df_in <- tst$me_focb_data2
+  colnames(df_in)[5:11] <- col_list
+
+  df_out <- data.frame(
+    SiteID = "P5BSD",
+    Date = "7/19/2023",
+    Time = c(
+      "10:04", "10:04", "10:04", "10:04", "10:04", "10:04", "10:04", "10:04",
+      "10:04", "10:04", "10:04", "10:04", "10:04", "10:04", "10:05", "10:05",
+      "10:05", "10:05", "10:05", "10:05", "10:05"
+    ),
+    Sample.Depth_m = c(
+      11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 5, 5, 5, 5, 5, 5,
+      5
+    ),
+    Parameter = c(
+      "Temperature", "Salinity", "Dissolved Oxygen", "DO Saturation", "pH",
+      "Chlorophyll", "Turbidity"
+    ),
+    Result = c(
+      12.70, 31.00, 7.30, 83.70, 7.93, 2.30, 1.10, 12.70, 31.00, 7.30, 83.40,
+      7.93, 2.50, 1.10, 15.50, 30.10, 7.60, 91.30, 7.98, 7.80, 1.10
+    ),
+    Unit = c("Deg C", "PSU", "mg/L", "%", NA, "ug/L", "FNU")
+  )
+
+  # Test default
+  expect_equal(
+    wide_param_to_long(df_in, col_list),
+    df_out
+  )
+
+  # Test custom column names
+  colnames(df_out)[5:7] <- c("foo", "bar", "foofy")
+
+  expect_equal(
+    wide_param_to_long(
+      df_in,
+      col_list,
+      param_col = "foo",
+      result_col = "bar",
+      unit_col = "foofy"
+    ),
+    df_out
+  )
+})
+
+test_that("wide_param_to_long error message", {
+  col_list <- c(
+    "Temperature_Deg C", "Salinity_PSU", "Dissolved Oxygen_mg/L",
+    "DO Saturation_%", "pH", "Chlorophyll_ug/L", "Turbidity_FNU"
+  )
+
+  df_in <- tst$me_focb_data2
+  colnames(df_in)[5:11] <- col_list
+  df_in$Parameter <- NA
+
+  expect_error(
+    wide_param_to_long(df_in, col_list),
+    regexp = "Parameter, result, and unit column names must be unique"
+  )
+})
+
 # Test col_to_numeric() ----
 test_that("col_to_numeric works", {
   df_in <- data.frame(

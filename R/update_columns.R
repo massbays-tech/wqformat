@@ -196,6 +196,56 @@ concat_col <- function(.data, in_colnames, out_colname, concat = FALSE) {
     )
 }
 
+#' Convert parameters from wide format to long
+#'
+#' @description
+#' `wide_param_to_long()` converts a wide dataframe to long by consolidating
+#' all of the parameter columns as a single parameter column and accompanying
+#' result and unit columns.
+#'
+#' @param .data Dataframe.
+#' @param col_list List. List of parameter columns. Each column should include
+#' an underscore (`_`) between the parameter and units name, eg "Parameter_Unit"
+#' @param param_col,result_col,unit_col String. Names for new columns that will
+#' contain the parameter, result, and unit values respectively. Default values
+#' "Parameter", "Result", and "Unit".
+#'
+#' @seealso [concat_col]
+#'
+#' @returns Updated dataframe.
+#'
+#' @export
+wide_param_to_long <- function(
+  .data, col_list, param_col = "Parameter", result_col = "Result",
+  unit_col = "Unit"
+) {
+  chk <- c(param_col, result_col, unit_col) %in% colnames(.data)
+  chk2 <- unique(c(param_col, result_col, unit_col))
+  if (any(chk) | length(chk2) < 3) {
+    stop("Parameter, result, and unit column names must be unique")
+  }
+
+  # Set table to character before pivot to avoid errors
+  dat <- .data |>
+    dplyr::mutate(dplyr::across(dplyr::any_of(col_list), as.character)) |>
+    tidyr::pivot_longer(
+      cols = dplyr::all_of(col_list),
+      names_to = param_col,
+      values_to = result_col,
+      values_drop_na = TRUE
+    ) |>
+    col_to_numeric(result_col)
+
+  # Split parameters, units
+  as.data.frame(dat) |>
+    dplyr::mutate(
+      !!unit_col := stringr::str_split_i(.data[[param_col]], "_", 2)
+    ) |>
+    dplyr::mutate(
+      !!param_col := stringr::str_split_i(.data[[param_col]], "_", 1)
+    )
+}
+
 #' Convert column to numeric format
 #'
 #' @description

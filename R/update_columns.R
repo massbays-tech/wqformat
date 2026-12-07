@@ -221,7 +221,7 @@ wide_param_to_long <- function(
 ) {
   chk <- c(param_col, result_col, unit_col) %in% colnames(.data)
   chk2 <- unique(c(param_col, result_col, unit_col))
-  if (any(chk) | length(chk2) < 3) {
+  if (any(chk) || length(chk2) < 3) {
     stop("Parameter, result, and unit column names must be unique")
   }
 

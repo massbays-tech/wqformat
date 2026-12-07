@@ -311,11 +311,19 @@ results_to_mwr <- function(.data) {
   q_under <- c(
     "<2B", "2-5B", "BQL", "BRL", "D>T", "DL", "IDL", "K", "LTGTE", "U", "BDL"
   )
-
   q_over <- c("GT", "E", "EE", "AQL")
 
   message("\tStandardizing units")
-  dat <- .data |>
+  # Remove q_under, q_over string values from `Result Value` & store for later
+  dat <- dplyr::mutate(.data, "temp_val" = .data$`Result Value`)
+
+  chk <- .data$`Result Value` %in% c(q_under, q_over)
+  if (any(chk)) {
+    dat[which(chk), "Result Value"] <- NA
+  }
+
+  # Update units
+  dat <- dat |>
     standardize_units(
       "Characteristic Name",
       "Result Value",
@@ -332,9 +340,12 @@ results_to_mwr <- function(.data) {
       "Result Value" = dplyr::case_when(
         .data[["Result Measure Qualifier"]] %in% q_under ~ "BDL",
         .data[["Result Measure Qualifier"]] %in% q_over ~ "AQL",
+        .data$temp_val %in% q_under ~ "BDL",
+        .data$temp_val %in% q_over ~ "AQL",
         TRUE ~ .data[["Result Value"]]
       )
     ) |>
+    dplyr::select(!"temp_val") |>
     dplyr::mutate(
       "Result Measure Qualifier" = dplyr::if_else(
         .data[["Result Measure Qualifier"]] %in% c(q_under, q_over),
@@ -745,6 +756,14 @@ prep_focb_results <- function(.data, date_format = "m/d/y") {
         TRUE ~ NA
       )
     ) |>
+    dplyr::mutate(
+      "Result" = dplyr::if_else(
+        tolower(.data$Result) == "bsv",
+        NA,
+        .data$Result
+      )
+    ) |>
+    col_to_numeric("Result") |>
     dplyr::mutate("Detection Limit Unit" = .data$Unit) |>
     dplyr::select(!"temp_gap")
 }

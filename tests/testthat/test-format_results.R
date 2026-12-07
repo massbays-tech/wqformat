@@ -36,7 +36,7 @@ test_that("format_results converts ME_FOCB to ME_DEP", {
       "WDIR", "DEPTH", "SECCHI", "CLOUD COVER", "WSPD", "WDIR"
     ),
     CONCENTRATION = c(
-      25, 1, 160, 9.5, 2.7, 0, 1, 45, 0.8, "BSV", 75, 3, 180
+      25, 1, 160, 9.5, 2.7, 0, 1, 45, 0.8, NA, 75, 3, 180
     ),
     LAB_QUALIFIER = c(NA, NA, NA, NA, NA, NA, NA, NA, NA, "G", NA, NA, NA),
     PARAMETER_UNITS = c(

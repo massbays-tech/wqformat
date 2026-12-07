@@ -167,6 +167,30 @@ test_that("standardize_units error messages", {
     ),
     regexp = "Unable to standardize units"
   )
+
+  df_in <- tst$wqx_data
+  df_in$Result.Value[1:10] <- "foo"
+
+  expect_warning(
+    standardize_units(
+      df_in,
+      "Characteristic.Name",
+      "Result.Value",
+      "Result.Unit"
+    ),
+    regexp = "Result.Value includes non-numeric values."
+  )
+
+  expect_error(
+    standardize_units(
+      df_in,
+      "Characteristic.Name",
+      "Result.Value",
+      "Result.Unit",
+      warn_only = FALSE
+    ),
+    regexp = "Result.Value includes non-numeric values."
+  )
 })
 
 # Test standardize_units_across ----

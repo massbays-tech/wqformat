@@ -161,7 +161,21 @@ set_units <- function(
 standardize_units <- function(
   .data, group, value, unit, unit_format = "wqx", warn_only = TRUE
 ) {
-  # Set var
+  # Check - any non-numeric values?
+  dat <- col_to_numeric(.data, value)
+
+  if (!is.numeric(dat[[value]])) {
+    msg <- paste(
+      "Unable to standardize units.", value, "includes non-numeric values."
+    )
+
+    if (!warn_only) stop(msg)
+
+    warning(msg, call. = FALSE)
+    return(.data)
+  }
+
+  # Filter var
   dat <- .data |>
     dplyr::filter(
       !is.na(.data[[group]]),
@@ -288,9 +302,7 @@ standardize_units_across <- function(
         "Unable to standardize units.", val, "includes non-numeric values."
       )
 
-      if (!warn_only) {
-        stop(msg)
-      }
+      if (!warn_only) stop(msg)
 
       warning(msg, call. = FALSE)
       return(.data)

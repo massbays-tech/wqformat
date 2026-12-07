@@ -293,6 +293,14 @@ test_that("results_to_mwr works", {
     suppressMessages(results_to_mwr(df_in)),
     df_out
   )
+
+  df_in$`Result Value` <- c("BDL", 7, 5, "AQL", 0.46, 980, "BDL")
+  df_in$`Result Measure Qualifier` <- c(NA, NA, "Q", NA, NA, NA, NA)
+
+  expect_equal(
+    suppressMessages(results_to_mwr(df_in)),
+    df_out
+  )
 })
 
 # wqdashboard ----
@@ -466,7 +474,7 @@ test_that("prep_focb_results works", {
       "Cloud Cover", "Wind Speed", "Wind Direction"
     ),
     Result = c(
-      25, 1, 160, 9.5, 2.7, 0, 1, 45, 0.8, "BSV", 75, 3, 180
+      25, 1, 160, 9.5, 2.7, 0, 1, 45, 0.8, NA, 75, 3, 180
     ),
     Unit = c(
       "%", "BFT", "DEG True", "m", "m", "%", "BFT", "DEG True", "m", "m", "%",

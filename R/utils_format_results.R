@@ -336,6 +336,7 @@ results_to_mwr <- function(.data) {
       "Quantitation Limit",
       "masswater"
     ) |>
+    dplyr::mutate("Result Value" = as.character(.data$`Result Value`)) |>
     dplyr::mutate(
       "Result Value" = dplyr::case_when(
         .data[["Result Measure Qualifier"]] %in% q_under ~ "BDL",

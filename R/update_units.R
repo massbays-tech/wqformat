@@ -162,9 +162,9 @@ standardize_units <- function(
   .data, group, value, unit, unit_format = "wqx", warn_only = TRUE
 ) {
   # Check - any non-numeric values?
-  dat <- col_to_numeric(.data, value)
+  .data <- col_to_numeric(.data, value)
 
-  if (!is.numeric(dat[[value]])) {
+  if (!is.numeric(.data[[value]])) {
     msg <- paste(
       "Unable to standardize units.", value, "includes non-numeric values."
     )

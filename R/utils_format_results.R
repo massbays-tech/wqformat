@@ -865,7 +865,7 @@ results_to_me_dep <- function(.data) {
     ) |>
     dplyr::mutate(
       "LAB_QUALIFIER" = dplyr::if_else(
-        tolower(.data$PARAMETER_NAME) == "chlorophyll",
+        is.na(.data$LAB_QUALIFIER) & .data$PARAMETER_NAME == "CHLOROPHYLL",
         "J", .data$LAB_QUALIFIER
       )
     )

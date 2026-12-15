@@ -751,7 +751,6 @@ prep_focb_results <- function(.data, date_format = "m/d/y") {
     ) |>
     dplyr::mutate(
       "Qualifier" = dplyr::case_when(
-        tolower(.data$Parameter) == "chlorophyll" ~ "J",
         tolower(.data$Result) == "bsv" ~ "G",
         tolower(.data$Parameter) == "tn as n" & .data$temp_gap > 28 ~ "J",
         TRUE ~ NA
@@ -863,6 +862,12 @@ results_to_me_dep <- function(.data) {
       "DETECTION_LIMIT_UNIT",
       c("REPORTING_LIMIT", "MDL"),
       "me_dep"
+    ) |>
+    dplyr::mutate(
+      "LAB_QUALIFIER" = dplyr::if_else(
+        tolower(.data$PARAMETER_NAME) == "chlorophyll",
+        "J", .data$LAB_QUALIFIER
+      )
     )
 
   chk <- dat$PARAMETER_UNITS == dat$DETECTION_LIMIT_UNIT

@@ -229,9 +229,7 @@ test_that("format_results converts ME_FOCB to MassWateR", {
     "QC Reference Value" = c(
       2.5, 7.3, 83.4, 31, 1.1, 12.7, 7.93, NA, NA, NA, NA, NA, NA, NA
     ),
-    "Result Measure Qualifier" = c(
-      "J", NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, "J", NA
-    ),
+    "Result Measure Qualifier" = NA_character_,
     "Result Attribute" = NA,
     "Sample Collection Method ID" = NA,
     "Project ID" = "FRIENDS OF CASCO BAY ALL SITES",

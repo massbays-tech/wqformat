@@ -526,10 +526,7 @@ test_that("prep_focb_results works", {
       "%", "STU", "ug/L", "FNU", "Deg C", "PSU", "mg/L", "%", "STU", "ug/L",
       "FNU"
     ),
-    Qualifier = c(
-      NA, NA, NA, NA, NA, "J", NA, NA, NA, NA, NA, NA, "J", NA, NA, NA, NA, NA,
-      NA, "J", NA
-    ),
+    Qualifier = NA_character_,
     "Detection Limit Unit" = c(
       "Deg C", "PSU", "mg/L", "%", "STU", "ug/L", "FNU", "Deg C", "PSU", "mg/L",
       "%", "STU", "ug/L", "FNU", "Deg C", "PSU", "mg/L", "%", "STU", "ug/L",
@@ -644,17 +641,20 @@ test_that("prep_me_dep works", {
 
 test_that("results_to_me_dep works", {
   df_in <- data.frame(
+    PARAMETER_NAME = "CHLOROPHYLL",
     PARAMETER_UNITS = "MG/L",
     REPORTING_LIMIT = c(0.1, 100),
     MDL = c(0.073, 73),
-    DETECTION_LIMIT_UNIT = c("MG/L", "UG/L")
+    DETECTION_LIMIT_UNIT = c("MG/L", "UG/L"),
+    LAB_QUALIFIER = NA
   )
 
   df_out <- data.frame(
-    PARAMETER_UNITS = c("MG/L", "MG/L"),
+    PARAMETER_NAME = c("CHLOROPHYLL", "CHLOROPHYLL"),
+    PARAMETER_UNITS = "MG/L",
     REPORTING_LIMIT = 0.1,
     MDL = 0.073,
-    check.names = FALSE
+    LAB_QUALIFIER = "J"
   )
 
   expect_equal(
